@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Method</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .payment-method label {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .payment-method label:hover {
+            background-color: #f0f0f0;
+        }
+
+        .payment-method input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .payment-method img {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+
+        .card-input, .bank-input, .upi-input {
+            margin-bottom: 15px;
+        }
+
+        .card-input label, .bank-input label, .upi-input label {
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 10px);
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        /* Hide sections initially */
+        .payment-details {
+            display: none;
+        }
+
+        /* QR Code container */
+        #qrcode {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Mobile Styles */
+        @media screen and (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            .payment-method img {
+                width: 10px;
+                height: 10px;
+            }
+
+            button[type="submit"] {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Select Your Payment Method</h2>
+
+    <div class="container">
+        <div class="payment-section">
+            <h3>Select a Payment Method</h3>
+            <div class="payment-method">
+                <label>
+                    <input type="radio" name="payment-method" value="upi" onclick="showSection('upi-options')">
+                    UPI Payment
+                </label>
+                <label>
+                    <input type="radio" name="payment-method" value="card" onclick="showSection('card-options')">
+                    Credit/Debit Card
+                </label>
+                <label>
+                    <input type="radio" name="payment-method" value="bank" onclick="showSection('bank-options')">
+                    Bank Transfer
+                </label>
+            </div>
+        </div>
+
+        <div id="upi-options" class="payment-details">
+            <div class="payment-section">
+                <h3>UPI Payment</h3>
+                <label>
+                    <input type="radio" name="upi-method" value="phonepe" onclick="handleUPISelection('phonepe', 'your-phonepe-vpa')">
+                    <img src="phonepe.png" alt="PhonePe" width="20" height="20"> PhonePe
+                </label>
+                <label>
+                    <input type="radio" name="upi-method" value="paytm" onclick="handleUPISelection('paytm', 'your-paytm-vpa')">
+                    <img src="paytm.png" alt="Paytm" width="20" height="20"> Paytm
+                </label>
+                <label>
+                    <input type="radio" name="upi-method" value="googlepay" onclick="handleUPISelection('googlepay', 'your-googlepay-vpa')">
+                    <img src="googlepay.jpeg" alt="GooglePay" width="20" height="20"> Google Pay
+                </label>
+                <label>
+                    <input type="radio" name="upi-method" value="paypal" onclick="handleUPISelection('paypal', 'your-paypal-vpa')">
+                    <img src="paypal.png" alt="Paypal" width="20" height="20"> PayPal
+                </label>
+
+                <div class="upi-input">
+                    <label for="mobile-number">Mobile Number (e.g., 9103629003):</label>
+                    <input type="text" id="mobile-number" name="mobile-number" placeholder="Enter your mobile number" oninput="updateQRCode()">
+                </div>
+            </div>
+        </div>
+
+        <div id="card-options" class="payment-details">
+            <div class="payment-section">
+                <h3>Credit/Debit Card Payment</h3>
+                <div class="card-input">
+                    <label for="card-number">Card Number:</label>
+                    <input type="text" id="card-number" name="card-number" placeholder="Enter your card number">
+                </div>
+                <div class="card-input">
+                    <label for="expiry-date">Expiry Date:</label>
+                    <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY">
+                </div>
+                <div class="card-input">
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="CVV">
+                </div>
+            </div>
+        </div>
+
+        <div id="bank-options" class="payment-details">
+            <div class="payment-section">
+                <h3>Bank Transfer</h3>
+                <div class="bank-input">
+                    <label for="bank-name">Bank Name:</label>
+                    <input type="text" id="bank-name" name="bank-name" placeholder="Enter your bank name">
+                </div>
+                <div class="bank-input">
+                    <label for="account-number">Account Number:</label>
+                    <input type="text" id="account-number" name="account-number" placeholder="Enter your account number">
+                </div>
+                <div class="bank-input">
+                    <label for="ifsc-code">IFSC Code:</label>
+                    <input type="text" id="ifsc-code" name="ifsc-code" placeholder="Enter IFSC code">
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code will be displayed here -->
+        <div id="qrcode"></div>
+
+        <button type="submit">Proceed to Pay</button>
+    </div>
+
+    <!-- Include the QR Code generation library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        // Function to show only the relevant section based on the selected payment method
+        function showSection(sectionId) {
+            // Hide all sections
+            document.getElementById('upi-options').style.display = 'none';
+            document.getElementById('card-options').style.display = 'none';
+            document.getElementById('bank-options').style.display = 'none';
+            document.getElementById('qrcode').innerHTML = ""; // Clear QR code when switching sections
+
+            // Show the selected section
+            document.getElementById(sectionId).style.display = 'block';
+
+            // Clear QR code when not in UPI section
+            if (sectionId !== 'upi-options') {
+                qrCodeContainer.innerHTML = "";
+            }
+        }
+
+        // Function to handle UPI selection and mobile number
+        function handleUPISelection(method, vpa) {
+            generateQRCode('upi://pay?pa=' + vpa + '&pn=' + document.getElementById('mobile-number').value);
+        }
+
+        // Function to update QR code based on mobile number
+        function updateQRCode() {
+            const selectedUPIMethod = document.querySelector('input[name="upi-method"]:checked');
+            if (selectedUPIMethod) {
+                const vpa = selectedUPIMethod.value; // Get the value based on the selected method
+                const mobileNumber = document.getElementById('mobile-number').value;
+                generateQRCode('upi://pay?pa=' + vpa + '&pn=' + mobileNumber);
+            }
+        }
+
+        // Function to generate QR code
+        function generateQRCode(upiString) {
+            var qrCodeContainer = document.getElementById('qrcode');
+            qrCodeContainer.innerHTML = ""; // Clear any previous QR code
+            new QRCode(qrCodeContainer, {
+                text: upiString,
+                width: 150, // Width of the QR code
+                height: 150 // Height of the QR code
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Bar Example</title>
+    <style>
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .search-box {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .search-button {
+            padding: 10px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .results {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="search-box" class="search-box" placeholder="Search...">
+        <button class="search-button" onclick="search()">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+
+    <script>
+        const items = ["Experience The Great Holiday On Beach", "banana", "orange", "grape", "mango"];
+
+        function search() {
+            const query = document.getElementById('search-box').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            if (items.includes(query)) {
+                resultsDiv.innerHTML = `<p>Result found: ${query}</p>`;
+            } else {
+                resultsDiv.innerHTML = '<p>No results found</p>';
+            }
+        }
+    </script>
+</body>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World's Popular Destinations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px auto;
+            max-width: 1200px;
+        }
+        
+        .destination {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        
+        .destination:hover {
+            transform: scale(1.05);
+        }
+        
+        .destination img {
+            width: 100%;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .destination h2 {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        
+        .destination p {
+            padding: 0 15px 15px;
+            font-size: 1em;
+            color: #555;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Explore the World's Top 15 Destinations</h1>
+    </header>
+
+    <div class="container">
+        <div class="destination">
+            <img src="paris.jpeg" alt="Paris">
+            <h2>Paris, France</h2>
+            <p>The city of lights, known for its art, fashion, and the iconic Eiffel Tower.</p>
+        </div>
+        <div class="destination">
+            <img src="tokyo.jpg" alt="Tokyo">
+            <h2>Tokyo, Japan</h2>
+            <p>A bustling metropolis where tradition meets technology, from temples to neon-lit skyscrapers.</p>
+        </div>
+        <div class="destination">
+            <img src="newyork.jpeg" alt="New York">
+            <h2>New York City, USA</h2>
+            <p>The Big Apple, famous for its skyline, Broadway, and cultural diversity.</p>
+        </div>
+        <div class="destination">
+            <img src="rome.jpg" alt="Rome">
+            <h2>Rome, Italy</h2>
+            <p>Home of the ancient Colosseum and Vatican City, rich with history and architecture.</p>
+        </div>
+        <div class="destination">
+            <img src="bali.jpg" alt="Bali">
+            <h2>Bali, Indonesia</h2>
+            <p>A tropical paradise offering beautiful beaches, temples, and stunning scenery.</p>
+        </div>
+        <div class="destination">
+            <img src="austraila.jpeg" alt="Sydney">
+            <h2>Sydney, Australia</h2>
+            <p>Iconic for its Opera House and Harbour Bridge, a city that mixes urban life with natural beauty.</p>
+        </div>
+        <div class="destination">
+            <img src="london.jpeg" alt="London">
+            <h2>London, UK</h2>
+            <p>From Big Ben to the British Museum, a city that balances history with modern life.</p>
+        </div>
+        <div class="destination">
+            <img src="dubai.jpeg" alt="Dubai">
+            <h2>Dubai, UAE</h2>
+            <p>Famous for luxury shopping, ultramodern architecture, and its man-made islands.</p>
+        </div>
+        <div class="destination">
+            <img src="cairo.jpeg" alt="Cairo">
+            <h2>Cairo, Egypt</h2>
+            <p>Visit the Pyramids of Giza and the Sphinx in the heart of ancient Egyptian civilization.</p>
+        </div>
+        <div class="destination">
+            <img src="spain.jpeg" alt="Barcelona">
+            <h2>Barcelona, Spain</h2>
+            <p>Known for its art, architecture, and the unique works of Antoni Gaudí.</p>
+        </div>
+        <div class="destination">
+            <img src="africa.jpg" alt="Cape Town">
+            <h2>Cape Town, South Africa</h2>
+            <p>Where mountains meet the sea, offering breathtaking landscapes and diverse wildlife.</p>
+        </div>
+        <div class="destination">
+            <img src="machu.jpeg" alt="Machu Picchu">
+            <h2>Machu Picchu, Peru</h2>
+            <p>An ancient Incan city set high in the Andes Mountains, a testament to human history.</p>
+        </div>
+        <div class="destination">
+            <img src="nether.jpg" alt="Amsterdam">
+            <h2>Amsterdam, Netherlands</h2>
+            <p>Famous for its canals, cycling culture, and artistic heritage.</p>
+        </div>
+        <div class="destination">
+            <img src="greece.jpeg" alt="Santorini">
+            <h2>Santorini, Greece</h2>
+            <p>Picturesque whitewashed buildings, crystal-clear waters, and sunsets to remember.</p>
+        </div>
+        <div class="destination">
+            <img src="brazil.jpeg" alt="Rio de Janeiro">
+            <h2>Rio de Janeiro, Brazil</h2>
+            <p>Home to Carnival, Christ the Redeemer, and the stunning beaches of Copacabana.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Travel World. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

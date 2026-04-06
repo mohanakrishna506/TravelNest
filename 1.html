@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Bar Example</title>
+    <style>
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .search-box {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .search-button {
+            padding: 10px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .results {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="search-box" class="search-box" placeholder="Search...">
+        <button class="search-button" onclick="search()">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+
+    <script>
+        const items = ["Experience The Great Holiday On Beach", "banana", "orange", "grape", "mango"];
+
+        function search() {
+            const query = document.getElementById('search-box').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            if (items.includes(query)) {
+                resultsDiv.innerHTML = `<p>Result found: ${query}</p>`;
+            } else {
+                resultsDiv.innerHTML = '<p>No results found</p>';
+            }
+        }
+    </script>
+</body>
+
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Packages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 10px 0;
+            color: #333;
+        }
+        .section-text {
+            text-align: center;
+            font-size: 1em;
+            color: #777;
+            margin-bottom: 40px;
+        }
+        .package-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .package-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 30%;
+        }
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .card-banner img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        .package-card:hover .card-banner img {
+            transform: scale(1.1);
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #333;
+        }
+        .card-text {
+            font-size: 1em;
+            color: #777;
+            margin-bottom: 20px;
+        }
+        .card-meta-list {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            color: #555;
+        }
+        .card-meta-item ion-icon {
+            margin-right: 5px;
+        }
+        .card-price {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        .card-price .wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .card-price .reviews {
+            font-size: 0.9em;
+            color: #777;
+        }
+        .card-rating ion-icon {
+            color: #FFD700;
+        }
+        .price {
+            font-size: 1.5em;
+            color: #333;
+        }
+        .price span {
+            font-size: 0.8em;
+            color: #777;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .btn-primary {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <section class="package" id="package">
+        <div class="container">
+            <p class="section-subtitle">Popular Packages</p>
+            <h2 class="h2 section-title">Checkout Our Packages</h2>
+            <p class="section-text">
+                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium.
+                Sit ornare mollitia tenetur, aptent.
+            </p>
+            <ul class="package-list">
+                <li>
+                    <div class="package-card">
+                        <figure class="card-banner">
+                            <img src="maldives.avif" alt="Experience The Great Holiday On Beach" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <h3 class="h3 card-title">Experience The Great Holiday On Beach</h3>
+                            <p class="card-text">
+                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque,
+                                cras, aspernatur.
+                            </p>
+                            <ul class="card-meta-list">
+                                <li class="card-meta-item">
+                                    <div class="meta-box">
+                                        <ion-icon name="time"></ion-icon>
+                                        <p class="text">7D/6N</p>
+                                    </div>
+                                </li>
+                                <li class="card-meta-item">
+                                    <div class="meta-box">
+                                        <ion-icon name="people"></ion-icon>
+                                        <p class="text">pax: 10</p>
+                                    </div>
+                                </li>
+                                <li class="card-meta-item">
+                                    <div class="meta-box">
+                                        <ion-icon name="location"></ion-icon>
+                                        <p class="text">Malaysia</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-price">
+                            <div class="wrapper">
+                                <p class="reviews">(25 reviews)</p>
+                                <div class="card-rating">
+                                    <ion-icon name="star"></ion-icon>
+                                    <ion-icon name="star"></ion-icon>
+                                    <ion-icon name="star"></ion-icon>
+                                    <ion-icon name="star"></ion-icon>
+                                    <ion-icon name="star"></ion-icon>
+                                </div>
+                            </div>
+                            <p class="price">
+                                $750
+                                <span>/ per person</span>
+                            </p>
+                            <button class="btn btn-secondary">Book Now</button>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="package-card">
+                        <figure class="card-banner">
+                            <img src="maldives.avif" alt="Summer Holiday To The Oxolotan River" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <h3 class="h3 card-title">Summer Holiday To The Oxolotan River</h3>
+                            <p class="card-text">
+                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque,
+                                cras, aspernatur.
+                            </p>
+                            <ul class="card-meta-list">
+                                <li class="card-meta-item">
+                                    <div class="meta-box">
+                                        <ion-icon name="time"></ion-icon>
+                                        <p class="text">7D/6N</p>
+                                    </div>
+                                </li>
+                                <li class="card-meta-item">
+                                    <div class="meta-box">
+                                        <ion-icon name="people"></
